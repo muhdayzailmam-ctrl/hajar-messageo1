@@ -1,0 +1,233 @@
+<p id="message">Hey 😊</p>
+<button onclick="nextMessage()" id="nextBtn">Click Me</button>
+
+<style>
+body{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  background:linear-gradient(135deg,#ff9a9e,#fad0c4);
+  font-family:Arial,sans-serif;
+}
+
+.container{
+  text-align:center;
+}
+
+#message{
+  font-size:1.5rem;
+  color:#333;
+  max-width:400px;
+  margin-bottom:20px;
+  transition:0.4s;
+}
+
+button{
+  padding:12px 24px;
+  border:none;
+  border-radius:25px;
+  background:#ff4d6d;
+  color:white;
+  font-size:1rem;
+  cursor:pointer;
+}
+</style>
+
+<div class="container"></div>
+
+<script>
+let index = 0;
+
+const messages = [
+ "awak",
+"yes u,siti hajar",
+"i know this doesn't concern you",
+"but i am",
+"you know how i am when something doesn't feel right",
+"so",
+"i wanna ask",
+"are you okay",
+"like how are your feelings",
+"how are your life doing",
+"did something happen",
+"i know you dont like me asking this kind of thing",
+"but im just worried",
+"i know",
+"who am i to be asking this",
+"but as a friend or what so ever",
+"i do wanna know",
+"i was never bored of you",
+"instead i felt at ease",
+"knowing you are okay",
+"knowing how was your day going",
+"i like it very much when you tell me something",
+"even a little",
+"i know i messed up",
+"i came to the water park uninvited",
+"i look really dumb and desperate",
+"i wish i could turn back time and undo it",
+"i was so ashamed of myself",
+"my thoughts get ahead of me",
+"i really blame myself for that",
+"and for that",
+"i am truly sorry",
+"here i am asking for you to forgive me for that",
+"i know i have been cut off a little",
+"i respect your choice",
+"although i wish i was not cut off",
+"cause",
+"nothing makes me happy or relaxed when i know you are okay",
+"even if it takes me to ask forgivenes from your mom i would",
+"literally",
+"you know",
+"when you was hoping for something and i said what sounds like du'a',
+"i really did pray for what you were hoping to get",
+"as bad as i may seems",
+"each time i pray i do pray for you",
+"you know",
+"the first time we chat",
+"i really am attracted to you",
+"its just that i dont really know how to interact with girls at that time",
+"so i hold that feelings for a very long time",
+"i just never get to express it to you",
+"i tried to move on with other people",
+"but it never felt right",
+"and honestly i felt nothing",
+"my hearts stay with the same person",
+"you",
+"i vaguely remember when you send me the picture of you at sdar open day",
+"you were standing infront of the sdar memorium",
+"between the blue and red blocks",
+"wearing your school purple gray outfit",
+"your eyes squinting maybe becouse of the sun",
+"and your pretty smile",
+"i really wish i was there that day",
+"also,when i was at sbp7s rugby",
+"najmi told me that semesra send the softball player",
+"i was excited thinking you would be there",
+"but you were not",
+"for the whole tournament i played like an amateur",
+"my feelings felt very weird",
+"a lot of times i wish i've seen you sooner",
+"at the same time",
+"i really wish i didn't do all the dumb things that i did to you",
+"like yeah i know",
+"i am kinda dumb,do as i please",
+"i do that to a lot of people",
+"but when with you",
+"i really regret that kinda things",
+"i know you know this",
+"but i'll tell you again",
+"i like you",
+"like literally like,likee you",
+"since like a long time ago",
+"when i saw you were happy with any one",
+"truthfully i am happy for you",
+"but deep down",
+"i really wish it was me",
+"yeah i know",
+"i doesn't have much to offer",
+"you already have a job",
+"a car"
+"a good wages so that you could buy anything you want",
+"but i can promise you one thing",
+"if i do get you",
+"i'll take care of you with all my hearts",
+"i will change myself for you",
+"you have tought me a lot of things",
+"im gratefull for that",
+"when we met last month at 23/05/2026",
+"i was really excited",
+"i was over the moon",
+"honestly it was the most awkward day for me",
+"i never go out with girls",
+"that i can swear",
+"furthermore,you are the one that i like",
+"so many things i want to do",
+"so many things i want to say",
+"but it never came through",
+"and plus you paid for everything",
+"i felt really shy that day",
+"when i came home",
+"i couldn't sleep thinking about it",
+"but it was the happiest day of my life",
+"i would never forget that",
+"plus",
+"i do think about you a lot of times",
+"how were you doing",
+"have you ate",
+"a lot of things",
+"you really make me feel at ease",
+"its just who i am if you think about it",
+"im just a really caring person",
+"of everyone around me",
+"i dont care if i didn't eat",
+"if im tired",
+"if im sad",
+"as long as others are okay",
+"i dont have a lot of friends",
+"not even barely a small circle",
+"i caarry my own self",
+"the others around are just",
+"people that i know even if i help them",
+"they will go just like that",
+"people always think that im the youngest i'll get anything",
+"no",
+"i barely talk to my dad",
+"its like he lost all hope on me when i failed papers at alam",
+"i was always the smartest one in family and yet",
+"imagine how i felt when i fail",
+"i was so down",
+"i'll always get what i want by myself",
+"food,clothe,shoes",
+"a lot",
+"only my moms are okay with me",
+"but yeah she's my mom",
+"even so,i never did tell her anything if i have a problems",
+"its always her own isntict telling herself that i have something going on",
+"soo",
+"i really hope you are doing okay",
+"if you wanted to tell anything",
+"you know i will always reply to you",
+"i've known you for a really long time",
+"i may seems like a loud talkative man",
+"but you've seen me face to face",
+"im just a really quiet kinda guy",
+"and im ok with eveything people want to do",
+"i'll just follow",
+"you know a lot about me",
+"and i know a lot about you",
+"hell even if you ask me to go to you i will be there",
+"i like averything about you",
+"your beautiful eyes",
+"your pretty smile",
+"the way you talk",
+"i know you have cut me off a lot",
+""palau" me a lot of times",
+"but my hearts stay the same cause i really like you",
+"i really do",
+"and if nothing happens between us",
+"i wish for you",
+"Barakallahu feeki Hajar"
+];
+
+function nextMessage() {
+  const msg = document.getElementById("message");
+  const btn = document.getElementById("nextBtn");
+
+  if (index < messages.length) {
+    msg.style.opacity = 0;
+
+    setTimeout(() => {
+      msg.innerText = messages[index];
+      msg.style.opacity = 1;
+      index++;
+
+      if (index === messages.length) {
+        btn.innerText = ;
+      }
+    }, 300);
+  }
+}
+</script>
